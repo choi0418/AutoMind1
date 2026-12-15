@@ -1,260 +1,285 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AutoMind - 자동차 정비 파트너</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
-    body { background-color: #f4f6f8; padding: 15px; color: #333; }
-    .container { max-width: 500px; margin: 0 auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); position: relative; }
-    
-    /* 상단 헤더 & 사용 방법 버튼 */
-    .header-box { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-    h1 { color: #1a73e8; font-size: 22px; }
-    .btn-manual { background: #e8f0fe; color: #1a73e8; border: 1px solid #1a73e8; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .btn-manual:hover { background: #1a73e8; color: white; }
-
-    /* 탭 메뉴 UI */
-    .tab-menu { display: flex; border-bottom: 2px solid #ddd; margin-bottom: 20px; }
-    .tab-btn { flex: 1; padding: 10px; border: none; background: none; font-weight: bold; color: #666; cursor: pointer; font-size: 14px; }
-    .tab-btn.active { color: #1a73e8; border-bottom: 3px solid #1a73e8; }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; }
-    
-    /* 폼 스타일 */
-    .form-group { margin-bottom: 12px; }
-    label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 13px; }
-    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
-    button.btn-primary { width: 100%; padding: 12px; background: #1a73e8; color: white; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
-    button.btn-primary:hover { background: #1557b0; }
-    
-    /* 카드 및 리스트 스타일 */
-    .part-card { background: #f9f9f9; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
-    .part-title { font-weight: bold; color: #1a73e8; font-size: 15px; }
-    .part-info { font-size: 13px; color: #555; margin-top: 4px; }
-    .diag-box { background: #e8f0fe; padding: 12px; border-radius: 6px; margin-top: 10px; font-size: 13px; border-left: 4px solid #1a73e8; }
-    .history-item { background: #f9f9f9; border-left: 4px solid #1a73e8; padding: 10px; margin-bottom: 8px; border-radius: 4px; font-size: 13px; }
-
-    /* 사용자 매뉴얼 모달 팝업 */
-    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
-    .modal-box { background: white; padding: 20px; border-radius: 12px; max-width: 450px; width: 90%; max-height: 80vh; overflow-y: auto; }
-    .modal-title { font-size: 18px; color: #1a73e8; font-weight: bold; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .modal-close { background: none; border: none; font-size: 20px; cursor: pointer; color: #888; }
-    .manual-section { margin-bottom: 15px; }
-    .manual-section h4 { font-size: 14px; color: #333; margin-bottom: 4px; }
-    .manual-section p { font-size: 12.5px; color: #666; line-height: 1.5; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a73e8">
+<title>AutoMind - 자동차 정비 파트너</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Pretendard',Arial,sans-serif}
+body{background:#f4f6f8;padding:15px;color:#333}
+.container{max-width:500px;margin:0 auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.header-box{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+h1{color:#1a73e8;font-size:22px}
+.btn-manual{background:#e8f0fe;color:#1a73e8;border:1px solid #1a73e8;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer}
+.tab-menu{display:flex;border-bottom:2px solid #ddd;margin-bottom:20px}
+.tab-btn{flex:1;padding:10px 4px;border:0;background:none;font-weight:bold;color:#666;cursor:pointer;font-size:12px}
+.tab-btn.active{color:#1a73e8;border-bottom:3px solid #1a73e8}
+.tab-content{display:none}.tab-content.active{display:block}
+.form-group{margin-bottom:12px}
+label{display:block;margin-bottom:5px;font-weight:bold;font-size:13px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff}
+button.btn-primary{width:100%;padding:12px;background:#1a73e8;color:#fff;border:0;border-radius:6px;font-size:15px;font-weight:bold;cursor:pointer}
+button.btn-primary:hover{background:#1557b0}
+.part-card,.reminder-card{background:#f9f9f9;border:1px solid #e0e0e0;border-radius:8px;padding:12px;margin-bottom:10px}
+.part-title{font-weight:bold;color:#1a73e8;font-size:15px}
+.part-info{font-size:13px;color:#555;margin-top:4px}
+.history-item{background:#f9f9f9;border-left:4px solid #1a73e8;padding:10px;margin-bottom:8px;border-radius:4px;font-size:13px}
+.reminder-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.status{font-size:11px;font-weight:bold;padding:4px 8px;border-radius:20px;background:#e8f0fe;color:#1a73e8;white-space:nowrap}
+.status.due{background:#fff3cd;color:#946200}.status.overdue{background:#fde8e7;color:#b3261e}
+.reminder-meta{font-size:12px;color:#555;line-height:1.7;margin-top:8px}
+.reminder-actions{display:flex;gap:8px;margin-top:10px}
+.btn-small{flex:1;padding:8px;border:1px solid #cfd8e3;border-radius:6px;background:#fff;color:#345;cursor:pointer;font-weight:bold;font-size:12px}
+.notice{font-size:12px;color:#666;line-height:1.6;background:#f4f6f8;padding:10px;border-radius:6px;margin-bottom:14px}
+.empty{font-size:13px;color:#777;text-align:center;padding:18px 8px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;justify-content:center;align-items:center}
+.modal-box{background:#fff;padding:20px;border-radius:12px;max-width:450px;width:90%;max-height:80vh;overflow-y:auto}
+.modal-title{font-size:18px;color:#1a73e8;font-weight:bold;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.modal-close{background:none;border:0;font-size:20px;cursor:pointer;color:#888}
+.manual-section{margin-bottom:15px}.manual-section h4{font-size:14px;color:#333;margin-bottom:4px}
+.manual-section p{font-size:12.5px;color:#666;line-height:1.5}
+@media(max-width:380px){body{padding:8px}.container{padding:14px}.tab-btn{font-size:11px}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <!-- 헤더 영역 -->
-    <div class="header-box">
-      <h1>🚘 AutoMind</h1>
-      <button class="btn-manual" onclick="toggleManual(true)">📖 사용 방법</button>
-    </div>
-    
-    <!-- 탭 상단 네비게이션 -->
-    <div class="tab-menu">
-      <button class="tab-btn active" onclick="openTab(event, 'tabDiag')">🚨 증상 진단</button>
-      <button class="tab-btn" onclick="openTab(event, 'tabParts')">🔩 부품 DB</button>
-      <button class="tab-btn" onclick="openTab(event, 'tabHistory')">📋 정비 이력</button>
-    </div>
+<div class="container">
+  <div class="header-box">
+    <h1>🚘 AutoMind</h1>
+    <button class="btn-manual" onclick="toggleManual(true)">📖 사용 방법</button>
+  </div>
 
-    <!-- 1. 증상 진단 탭 -->
-    <div id="tabDiag" class="tab-content active">
+  <div class="tab-menu">
+    <button class="tab-btn active" onclick="openTab(event,'tabReminder')">🔔 정비 알림</button>
+    <button class="tab-btn" onclick="openTab(event,'tabParts')">🔩 부품 DB</button>
+    <button class="tab-btn" onclick="openTab(event,'tabHistory')">📋 정비 이력</button>
+  </div>
+
+  <!-- 1. 자동차 정비 알림 -->
+  <div id="tabReminder" class="tab-content active">
+    <p class="notice">마지막 정비 날짜와 주행거리, 다음 점검 기준을 입력하면 날짜와 주행거리를 기준으로 다음 정비 시기를 계산합니다. 현재 주행거리는 직접 업데이트해 주세요.</p>
+    <form id="reminderForm">
       <div class="form-group">
-        <label for="symptomSelect">차량 이상 증상 선택</label>
-        <select id="symptomSelect" onchange="runDiagnosis()">
-          <option value="">-- 발생한 증상을 선택하세요 --</option>
-          <option value="battery">시동이 걸리지 않고 딸깍 소리만 남</option>
-          <option value="belt">엔진룸에서 찌르르/귀신 소리가 남</option>
-          <option value="brake">제동 시 끽하는 쇠 마찰 소리가 남</option>
-          <option value="vibration">주행 중 특정 속도에서 핸들이 떨림</option>
+        <label for="reminderPart">정비 항목</label>
+        <select id="reminderPart" required>
+          <option value="">정비 항목을 선택하세요</option>
+          <option>엔진오일</option><option>자동차 배터리</option>
+          <option>브레이크 패드</option><option>에어컨 필터</option>
+          <option>타이어 위치 교환</option><option>기타</option>
         </select>
       </div>
-      <div id="diagResult" class="diag-box" style="display:none;">
-        <strong id="diagTitle" style="font-size:15px; color:#d93025;"></strong>
-        <p id="diagDesc" style="margin-top:6px; color:#333;"></p>
-        <p id="diagAction" style="margin-top:8px; color:#1a73e8; font-weight:bold;"></p>
+      <div class="form-group">
+        <label for="lastServiceDate">마지막 정비 날짜</label>
+        <input type="date" id="lastServiceDate" required>
       </div>
-    </div>
-
-    <!-- 2. 부품 정보 DB 탭 -->
-    <div id="tabParts" class="tab-content">
-      <div class="part-card">
-        <div class="part-title">🛢️ 엔진오일</div>
-        <div class="part-info">권장 교체 주기: 주행거리 7,500km ~ 10,000km 또는 1년</div>
-        <div class="part-info">주요 증상: 엔진 소음 증가, 연비 저하</div>
+      <div class="form-group">
+        <label for="lastServiceKm">마지막 정비 당시 주행거리 (km)</label>
+        <input type="number" id="lastServiceKm" min="0" placeholder="예: 30000" required>
       </div>
-      <div class="part-card">
-        <div class="part-title">🔋 자동차 배터리</div>
-        <div class="part-info">권장 교체 주기: 3년 ~ 4년 (전압 12.4V 이하 점검)</div>
-        <div class="part-info">주요 증상: 시동 반응 둔화, 헤드램프 빛 약화</div>
+      <div class="form-group">
+        <label for="currentKm">현재 주행거리 (km)</label>
+        <input type="number" id="currentKm" min="0" placeholder="예: 35000" required>
       </div>
-      <div class="part-card">
-        <div class="part-title">🛑 브레이크 패드</div>
-        <div class="part-info">권장 교체 주기: 30,000km ~ 40,000km (잔량 3mm 이하 시 교체)</div>
-        <div class="part-info">주요 증상: 페달을 밟을 때 금속 마찰 소음 발생</div>
+      <div class="form-group">
+        <label for="intervalKm">다음 정비까지 주행거리 (km)</label>
+        <input type="number" id="intervalKm" min="1" placeholder="예: 10000" required>
       </div>
-    </div>
-
-    <!-- 3. 정비 이력 관리 탭 -->
-    <div id="tabHistory" class="tab-content">
-      <form id="recordForm">
-        <div class="form-group">
-          <label for="carModel">차종</label>
-          <input type="text" id="carModel" placeholder="예: 아반떼 CN7" required>
-        </div>
-        <div class="form-group">
-          <label for="symptomInput">정비/교체 항목</label>
-          <input type="text" id="symptomInput" placeholder="예: 엔진오일 및 필터 교체" required>
-        </div>
-        <div class="form-group">
-          <label for="cost">비용 (원)</label>
-          <input type="number" id="cost" placeholder="0" required>
-        </div>
-        <div class="form-group">
-          <label for="memo">메모</label>
-          <textarea id="memo" rows="2" placeholder="정비소 이름 또는 추가 참고사항"></textarea>
-        </div>
-        <button type="submit" class="btn-primary">정비 이력 구글 시트에 저장</button>
-      </form>
-      <div style="margin-top:20px;">
-        <label>Recent Maintenance History</label>
-        <div id="recordsContainer" style="margin-top:8px;">기록을 불러오는 중...</div>
+      <div class="form-group">
+        <label for="intervalMonths">다음 정비까지 기간 (개월)</label>
+        <input type="number" id="intervalMonths" min="1" placeholder="예: 12" required>
       </div>
+      <button type="submit" class="btn-primary">정비 알림 등록</button>
+    </form>
+    <div style="margin-top:22px">
+      <label>내 정비 알림 목록</label>
+      <div id="reminderList" style="margin-top:8px"></div>
     </div>
   </div>
 
-  <!-- 사용자 매뉴얼 모달 레이어 -->
-  <div id="manualModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-title">
-        <span>📘 AutoMind 사용 매뉴얼</span>
-        <button class="modal-close" onclick="toggleManual(false)">&times;</button>
-      </div>
-      
-      <div class="manual-section">
-        <h4>🚨 1. 증상 진단 사용법</h4>
-        <p>차량 운행 중 이상 소음이나 시동 불량이 발생했을 때 해당 증상을 선택하세요. 원인 분석 및 긴급 현장 조치 가이드를 제공합니다.</p>
-      </div>
-
-      <div class="manual-section">
-        <h4>🔩 2. 부품 DB 사용법</h4>
-        <p>주요 자동차 소모품(엔진오일, 배터리, 브레이크 패드 등)의 권장 교체 주기와 교체 시기 증상을 미리 학습하고 점검해 보세요.</p>
-      </div>
-
-      <div class="manual-section">
-        <h4>📋 3. 정비 이력 관리 사용법</h4>
-        <p>정비소 방문 후 교체 내역과 비용을 기록하면 본인의 구글 스프레드시트에 자동으로 저장되며, 언제든 최근 내역을 조회할 수 있습니다.</p>
-      </div>
+  <!-- 2. 기존 부품 DB -->
+  <div id="tabParts" class="tab-content">
+    <div class="part-card">
+      <div class="part-title">🛢️ 엔진오일</div>
+      <div class="part-info">권장 교체 주기: 주행거리 7,500km ~ 10,000km 또는 1년</div>
+      <div class="part-info">주요 증상: 엔진 소음 증가, 연비 저하</div>
+    </div>
+    <div class="part-card">
+      <div class="part-title">🔋 자동차 배터리</div>
+      <div class="part-info">권장 교체 주기: 3년 ~ 4년 (전압 12.4V 이하 점검)</div>
+      <div class="part-info">주요 증상: 시동 반응 둔화, 헤드램프 빛 약화</div>
+    </div>
+    <div class="part-card">
+      <div class="part-title">🛑 브레이크 패드</div>
+      <div class="part-info">권장 교체 주기: 30,000km ~ 40,000km (잔량 3mm 이하 시 교체)</div>
+      <div class="part-info">주요 증상: 페달을 밟을 때 금속 마찰 소음 발생</div>
     </div>
   </div>
 
-  <script>
-    // ⚠️ 1단계에서 복사한 GAS 웹 앱 URL을 아래에 대입해 주세요.
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby1AlRqtX6O4l1imBJHuIGI9WqlLbIllDgsWaM2fiFAqZccOPteVU4dtfwsiYrPwReOfQ/exec";
+  <!-- 3. 기존 정비 이력 관리 -->
+  <div id="tabHistory" class="tab-content">
+    <form id="recordForm">
+      <div class="form-group"><label for="carModel">차종</label><input type="text" id="carModel" placeholder="예: 아반떼 CN7" required></div>
+      <div class="form-group"><label for="symptomInput">정비/교체 항목</label><input type="text" id="symptomInput" placeholder="예: 엔진오일 및 필터 교체" required></div>
+      <div class="form-group"><label for="cost">비용 (원)</label><input type="number" id="cost" placeholder="0" required></div>
+      <div class="form-group"><label for="memo">메모</label><textarea id="memo" rows="2" placeholder="정비소 이름 또는 추가 참고사항"></textarea></div>
+      <button type="submit" class="btn-primary">정비 이력 구글 시트에 저장</button>
+    </form>
+    <div style="margin-top:20px">
+      <label>최근 정비 이력</label>
+      <div id="recordsContainer" style="margin-top:8px">기록을 불러오는 중...</div>
+    </div>
+  </div>
+</div>
 
-    // 매뉴얼 모달 열기/닫기
-    function toggleManual(show) {
-      document.getElementById('manualModal').style.display = show ? 'flex' : 'none';
-    }
+<div id="manualModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title"><span>📘 AutoMind 사용 매뉴얼</span><button class="modal-close" onclick="toggleManual(false)">&times;</button></div>
+    <div class="manual-section"><h4>🔔 1. 자동차 정비 알림</h4><p>정비 항목, 마지막 정비 날짜와 주행거리, 현재 주행거리, 다음 정비 기준을 입력하면 다음 점검 시기를 계산합니다. 주행거리는 계기판을 확인해 직접 업데이트해야 합니다.</p></div>
+    <div class="manual-section"><h4>🔩 2. 부품 DB</h4><p>주요 자동차 소모품의 역할, 권장 교체 주기와 주요 증상을 확인할 수 있습니다.</p></div>
+    <div class="manual-section"><h4>📋 3. 정비 이력 관리</h4><p>정비소 방문 후 차종, 정비 항목과 비용을 기록하면 구글 스프레드시트에 저장되고 최근 내역을 조회할 수 있습니다.</p></div>
+    <p class="notice">정비 주기는 차량 제조사의 사용 설명서와 실제 운행 조건을 우선 확인하세요. 앱의 알림은 참고용이며 전문 점검을 대신하지 않습니다.</p>
+  </div>
+</div>
 
-    // 탭 전환 로직
-    function openTab(evt, tabId) {
-      const contents = document.getElementsByClassName("tab-content");
-      for (let i = 0; i < contents.length; i++) contents[i].classList.remove("active");
-      
-      const buttons = document.getElementsByClassName("tab-btn");
-      for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
-      
-      document.getElementById(tabId).classList.add("active");
-      evt.currentTarget.classList.add("active");
-    }
+<script>
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby1AlRqtX6O4l1imBJHuIGI9WqlLbIllDgsWaM2fiFAqZccOPteVU4dtfwsiYrPwReOfQ/exec";
+const REMINDER_KEY = "automind_maintenance_reminders_v1";
 
-    // 증상 진단 데이터베이스
-    const diagDB = {
-      battery: { title: "배터리 방전 의심", desc: "전압 부족으로 시동 모터를 돌리지 못하는 상태입니다.", action: "💡 조치: 가입된 보험사 긴급출동 배터리 점프 요청" },
-      belt: { title: "팬벨트(겉벨트) 노후화", desc: "구동벨트 장력 감소 또는 마모로 슬립 현상이 발생하고 있습니다.", action: "💡 조치: 가까운 정비소에서 벨트 장력 및 마모 상태 점검" },
-      brake: { title: "브레이크 패드 마모", desc: "패드 마모 한계선 쇠붙이가 디스크와 마찰하며 교체 시기를 알리는 소리입니다.", action: "💡 조치: 브레이크 패드 잔량 확인 후 즉시 교체" },
-      vibration: { title: "휠 밸런스 불균형", desc: "타이어 휠의 무게 균형이 맞지 않아 특정 속도에서 떨림이 발생합니다.", action: "💡 조치: 타이어 전문점에서 휠 밸런스 점검" }
-    };
+function toggleManual(show){document.getElementById('manualModal').style.display=show?'flex':'none';}
+function openTab(evt,tabId){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+function getReminders(){
+  try{return JSON.parse(localStorage.getItem(REMINDER_KEY)||"[]");}
+  catch(e){return [];}
+}
+function saveReminders(items){localStorage.setItem(REMINDER_KEY,JSON.stringify(items));}
+function addMonths(dateString,months){
+  const d=new Date(dateString+"T12:00:00");
+  const day=d.getDate();
+  d.setMonth(d.getMonth()+Number(months));
+  if(d.getDate()<day)d.setDate(0);
+  return d;
+}
+function formatDate(date){return date.toLocaleDateString('ko-KR');}
+function getReminderStatus(item){
+  const dueKm=Number(item.lastKm)+Number(item.intervalKm);
+  const dueDate=addMonths(item.lastDate,item.intervalMonths);
+  const currentKm=Number(item.currentKm);
+  const today=new Date();today.setHours(0,0,0,0);
+  const daysLeft=Math.ceil((dueDate-today)/86400000);
+  const kmLeft=dueKm-currentKm;
+  if(kmLeft<=0||daysLeft<=0)return {label:"정비 시기 지남",className:"overdue",kmLeft,daysLeft,dueKm,dueDate};
+  if(kmLeft<=1000||daysLeft<=30)return {label:"정비 시기 임박",className:"due",kmLeft,daysLeft,dueKm,dueDate};
+  return {label:"정상",className:"",kmLeft,daysLeft,dueKm,dueDate};
+}
+function renderReminders(){
+  const list=document.getElementById('reminderList');
+  const items=getReminders();
+  if(!items.length){list.innerHTML='<div class="empty">등록된 정비 알림이 없습니다.<br>위 양식에서 첫 번째 알림을 등록해 보세요.</div>';return;}
+  list.innerHTML="";
+  items.forEach(item=>{
+    const s=getReminderStatus(item);
+    const card=document.createElement('div');card.className='reminder-card';
+    const top=document.createElement('div');top.className='reminder-top';
+    const title=document.createElement('strong');title.textContent=item.part;
+    const badge=document.createElement('span');badge.className='status '+s.className;badge.textContent=s.label;
+    top.append(title,badge);
+    const meta=document.createElement('div');meta.className='reminder-meta';
+    meta.textContent=`마지막 정비: ${item.lastDate} · ${Number(item.lastKm).toLocaleString()}km`;
+    const line2=document.createElement('div');
+    line2.textContent=`다음 기준: ${formatDate(s.dueDate)} 또는 ${s.dueKm.toLocaleString()}km`;
+    const line3=document.createElement('div');
+    line3.textContent=s.kmLeft>0?`남은 거리: ${s.kmLeft.toLocaleString()}km · 남은 기간: ${Math.max(0,s.daysLeft)}일`:`기준 초과: ${Math.max(0,-s.kmLeft).toLocaleString()}km 또는 ${Math.max(0,-s.daysLeft)}일`;
+    meta.append(line2,line3);
+    const actions=document.createElement('div');actions.className='reminder-actions';
+    const update=document.createElement('button');update.className='btn-small';update.textContent='주행거리 수정';
+    update.onclick=()=>updateCurrentKm(item.id);
+    const done=document.createElement('button');done.className='btn-small';done.textContent='정비 완료 처리';
+    done.onclick=()=>completeReminder(item.id);
+    const remove=document.createElement('button');remove.className='btn-small';remove.textContent='삭제';
+    remove.onclick=()=>deleteReminder(item.id);
+    actions.append(update,done,remove);card.append(top,meta,actions);list.append(card);
+  });
+}
+document.getElementById('reminderForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const item={
+    id:Date.now().toString(),
+    part:document.getElementById('reminderPart').value,
+    lastDate:document.getElementById('lastServiceDate').value,
+    lastKm:Number(document.getElementById('lastServiceKm').value),
+    currentKm:Number(document.getElementById('currentKm').value),
+    intervalKm:Number(document.getElementById('intervalKm').value),
+    intervalMonths:Number(document.getElementById('intervalMonths').value)
+  };
+  if(item.currentKm<item.lastKm){alert('현재 주행거리는 마지막 정비 당시 주행거리보다 작을 수 없습니다.');return;}
+  if(item.intervalKm<=0||item.intervalMonths<=0){alert('정비 기준은 1 이상의 숫자로 입력해 주세요.');return;}
+  const items=getReminders();items.push(item);saveReminders(items);
+  e.target.reset();renderReminders();alert('정비 알림이 등록되었습니다.');
+});
+function updateCurrentKm(id){
+  const items=getReminders();const item=items.find(x=>x.id===id);if(!item)return;
+  const value=prompt('현재 계기판 주행거리를 입력하세요 (km)',item.currentKm);
+  if(value===null)return;
+  const km=Number(value);
+  if(!Number.isFinite(km)||km<Number(item.lastKm)){alert('마지막 정비 당시 주행거리 이상의 숫자를 입력해 주세요.');return;}
+  item.currentKm=km;saveReminders(items);renderReminders();
+}
+function completeReminder(id){
+  const items=getReminders();const item=items.find(x=>x.id===id);if(!item)return;
+  if(!confirm(`${item.part} 정비를 완료한 것으로 기록할까요? 현재 주행거리와 오늘 날짜를 다음 정비의 기준으로 사용합니다.`))return;
+  item.lastDate=new Date().toISOString().slice(0,10);
+  item.lastKm=Number(item.currentKm);
+  saveReminders(items);renderReminders();
+}
+function deleteReminder(id){
+  if(!confirm('이 정비 알림을 삭제할까요?'))return;
+  saveReminders(getReminders().filter(x=>x.id!==id));renderReminders();
+}
 
-    function runDiagnosis() {
-      const val = document.getElementById('symptomSelect').value;
-      const resBox = document.getElementById('diagResult');
-      if (!val) { resBox.style.display = 'none'; return; }
-      
-      document.getElementById('diagTitle').textContent = diagDB[val].title;
-      document.getElementById('diagDesc').textContent = diagDB[val].desc;
-      document.getElementById('diagAction').textContent = diagDB[val].action;
-      resBox.style.display = 'block';
-    }
-
-    // 구글 시트 데이터 조회 (GET)
-    async function loadRecords() {
-      const container = document.getElementById('recordsContainer');
-      if (GAS_WEB_APP_URL === "YOUR_GAS_WEB_APP_URL_HERE") {
-        container.innerHTML = '<p style="font-size:12px; color:red;">GAS_WEB_APP_URL 변수에 복사한 URL을 입력해 주세요.</p>';
-        return;
-      }
-
-      try {
-        const res = await fetch(GAS_WEB_APP_URL);
-        const data = await res.json();
-        container.innerHTML = '';
-        
-        if (!data || data.length === 0) { 
-          container.innerHTML = '<p style="font-size:12px; color:#666;">저장된 정비 기록이 없습니다.</p>'; 
-          return; 
-        }
-        
-        data.reverse().forEach(item => {
-          const div = document.createElement('div');
-          div.className = 'history-item';
-          const rawDate = item.Date || item.date;
-          const recordDate = rawDate ? new Date(rawDate).toLocaleDateString() : '날짜 미상';
-          
-          div.innerHTML = `
-            <strong>${item.carModel || '차종 미입력'}</strong> - ${item.symptom || '내역 없음'}<br>
-            <small>비용: ${Number(item.cost || 0).toLocaleString()}원 | ${recordDate}</small>
-          `;
-          container.appendChild(div);
-        });
-      } catch (err) {
-        container.innerHTML = '<p style="font-size:12px; color:red;">데이터 통신 실패: GAS 배포 권한(모든 사용자)을 확인해 주세요.</p>';
-      }
-    }
-
-    // 구글 시트로 정비 이력 전송 (POST)
-    document.getElementById('recordForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const payload = {
-        carModel: document.getElementById('carModel').value,
-        symptom: document.getElementById('symptomInput').value,
-        cost: document.getElementById('cost').value,
-        memo: document.getElementById('memo').value
-      };
-
-      try {
-        await fetch(GAS_WEB_APP_URL, { 
-          method: 'POST', 
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload) 
-        });
-        
-        alert('정비 이력이 구글 스프레드시트에 성공적으로 저장되었습니다!');
-        document.getElementById('recordForm').reset();
-        setTimeout(loadRecords, 1000);
-      } catch (err) { 
-        alert('저장에 실패했습니다.'); 
-      }
+// 기존 Google Sheets 정비 이력 조회 기능
+async function loadRecords(){
+  const container=document.getElementById('recordsContainer');
+  try{
+    const res=await fetch(GAS_WEB_APP_URL);
+    if(!res.ok)throw new Error('HTTP '+res.status);
+    const data=await res.json();container.innerHTML='';
+    if(!data||data.length===0){container.innerHTML='<p style="font-size:12px;color:#666">저장된 정비 기록이 없습니다.</p>';return;}
+    data.reverse().forEach(item=>{
+      const div=document.createElement('div');div.className='history-item';
+      const rawDate=item.Date||item.date;
+      const recordDate=rawDate?new Date(rawDate).toLocaleDateString():'날짜 미상';
+      const title=document.createElement('strong');
+      title.textContent=(item.carModel||'차종 미입력')+' - '+(item.symptom||'내역 없음');
+      const detail=document.createElement('div');
+      detail.textContent=`비용: ${Number(item.cost||0).toLocaleString()}원 | ${recordDate}`;
+      div.append(title,document.createElement('br'),detail);container.append(div);
     });
-
-    // 초기화
-    loadRecords();
-  </script>
+  }catch(err){
+    container.innerHTML='<p style="font-size:12px;color:red">데이터 통신 실패: GAS 배포 권한과 웹 앱 URL을 확인해 주세요.</p>';
+  }
+}
+document.getElementById('recordForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const payload={
+    carModel:document.getElementById('carModel').value,
+    symptom:document.getElementById('symptomInput').value,
+    cost:document.getElementById('cost').value,
+    memo:document.getElementById('memo').value
+  };
+  try{
+    const response=await fetch(GAS_WEB_APP_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    alert('정비 이력이 구글 스프레드시트에 저장 요청되었습니다.');
+    document.getElementById('recordForm').reset();setTimeout(loadRecords,1000);
+  }catch(err){alert('저장에 실패했습니다. 인터넷 연결과 GAS 배포 설정을 확인해 주세요.');}
+});
+renderReminders();
+loadRecords();
+</script>
 </body>
 </html>
